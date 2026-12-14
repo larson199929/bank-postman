@@ -141,6 +141,62 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "CREATE VIP CUSTOMER",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"type\": \"PERSONAL\",\r\n    \"profile\": \"VIP\",\r\n    \"documentType\": \"DNI\",\r\n    \"documentNumber\": \"70000001\",\r\n    \"fullName\": \"Ana Vip\",\r\n    \"email\": \"ana@mail.com\",\r\n    \"phone\": \"999111222\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{customerUrl}}/api/v1/customers",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CREATE PYME CUSTOMER",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n  \"type\": \"BUSINESS\",\r\n  \"profile\": \"PYME\",\r\n  \"documentType\": \"RUC\", \r\n  \"documentNumber\": \"20600000001\", \r\n  \"fullName\": \"Pyme SAC\", \r\n  \"email\": \"pyme@mail.com\", \r\n  \"phone\": \"999333444\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{customerUrl}}/api/v1/customers",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -381,6 +437,152 @@
                 "v1",
                 "accounts",
                 "6b1d955f61bf6a8e695d50cb",
+                "withdrawals"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CREATE REQUIRED CARD",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"customerId\": \"6b201ec84b528d14c8388952\", \r\n    \"type\": \"SAVINGS\", \r\n    \"initialBalance\": 1000 }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PYME CC CREATE",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"customerId\": \"6b201f0c4b528d14c8388953\", \r\n    \"type\": \"CHECKING\", \r\n    \"initialBalance\": 500, \r\n    \"holders\": [\"Carlos Ruiz\"] }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BANK TRANSFER",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"targetAccountNumber\": \"191-90806757\", \r\n    \"amount\": 100 \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts/6b2021acd43d7161caaf7508/transfers",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                "6b2021acd43d7161caaf7508",
+                "transfers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BANK TRANFER SAME ACCOUNT",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"targetAccountNumber\": \"191-42735913\", \r\n    \"amount\": 10 \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts/6b2021acd43d7161caaf7508/transfers",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                "6b2021acd43d7161caaf7508",
+                "transfers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "WITHDRAWALS VIP",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"amount\": 900 }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts/6b202063d43d7161caaf7507/withdrawals",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                "6b202063d43d7161caaf7507",
                 "withdrawals"
               ]
             }
@@ -698,6 +900,62 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "CREATE CARD VIP",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"customerId\": \"6b201ec84b528d14c8388952\", \r\n    \"type\": \"CREDIT_CARD\", \r\n    \"creditLimit\": 3000 \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CREDIT CARD PYME",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"customerId\": \"6b201f0c4b528d14c8388953\", \r\n    \"type\": \"CREDIT_CARD\", \r\n    \"creditLimit\": 10000 \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits"
+              ]
+            }
+          },
+          "response": []
         }
       ]
     },
@@ -866,6 +1124,72 @@
                 "v1",
                 "transactions",
                 "6b1f1de825e88d0af17fb00e"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GENERAL REPORT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": ""
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "REPORT BY ACCOUNT ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionUrl}}/api/v1/transactions/reports/products/6b2021acd43d7161caaf7508?from=2026-12-01&to=2026-12-31",
+              "host": [
+                "{{transactionUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions",
+                "reports",
+                "products",
+                "6b2021acd43d7161caaf7508"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-01"
+                },
+                {
+                  "key": "to",
+                  "value": "2026-12-31"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CARD TRANSACTION REPORT",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionUrl}}/api/v1/transactions/reports/cards/6b202044ebecb1dafe7f2b5b/last-movements",
+              "host": [
+                "{{transactionUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions",
+                "reports",
+                "cards",
+                "6b202044ebecb1dafe7f2b5b",
+                "last-movements"
               ]
             }
           },
