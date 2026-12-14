@@ -1,0 +1,877 @@
+{
+  "info": {
+    "_postman_id": "2254de10-1449-442d-8a81-4de06b2d12e1",
+    "name": "BOOTCAMP PRUEBAS TRABAJO FINAL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "11073831"
+  },
+  "item": [
+    {
+      "name": "CUSTOMER SERVICE",
+      "item": [
+        {
+          "name": "GET BY ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/api/v1/customers/6b1d81c2ef9adda1119eab13",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "6b1d81c2ef9adda1119eab13"
+              ],
+              "query": [
+                {
+                  "key": "",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CREATE CUSTOMERS",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"type\": \"BUSINESS\",\r\n  \"documentType\": \"DNI\",\r\n  \"documentNumber\": \"72372975\",\r\n  \"fullName\": \"Sebastian Montes\",\r\n  \"email\": \"samm85299@gml.com\",\r\n  \"phone\": \"924773421\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{customerUrl}}/api/v1/customers",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET CUSTOMERS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{customerUrl}}/api/v1/customers",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT CUSTOMERS",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"type\": \"PERSONAL\",\r\n  \"documentType\": \"DNI\",\r\n  \"documentNumber\": \"12345678\",\r\n  \"fullName\": \"Juan Gamboa\",\r\n  \"email\": \"juan@ejemplo.com\",\r\n  \"phone\": \"999888777\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{customerUrl}}/api/v1/customers/6b1d81c2ef9adda1119eab13",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "6b1d81c2ef9adda1119eab13"
+              ]
+            },
+            "description": "SOLO CAMBIA\n\ntype\n\nprofile\n\ndocumentType\n\ndocumentNumber\n\nfullName\n\nemail\n\nphone"
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE BY ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{customerUrl}}/api/v1/customers/6b1d7ed5ef9adda1119eab12",
+              "host": [
+                "{{customerUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customers",
+                "6b1d7ed5ef9adda1119eab12"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "ACCOUNT SERVICE",
+      "item": [
+        {
+          "name": "CREATE ACCOUNT SAVINGS",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"customerId\":\"6b1d81c2ef9adda1119eab13\",\r\n    \"type\":\"SAVINGS\",\r\n    \"initialBalance\":100\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts"
+              ]
+            },
+            "description": "BUSINESS"
+          },
+          "response": []
+        },
+        {
+          "name": "CREATE ACCOUNT CHECKING",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"customerId\":\"6b1d81c2ef9adda1119eab13\",\r\n    \"type\":\"CHECKING\",\r\n    \"initialBalance\":100\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts"
+              ]
+            },
+            "description": "PERSONAL"
+          },
+          "response": []
+        },
+        {
+          "name": "CREATE ACCOUNT CHECKING HOLDERS",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"customerId\":\"6b1d94dfd726ac5aeff96f80\",\r\n    \"type\":\"CHECKING\",\r\n    \"holders\":[\"Ana Torres\"],\r\n    \"initialBalance\":100\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET ACCOUNTS BY CUSTOMER",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts?customerId=6b1d94dfd726ac5aeff96f80",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts"
+              ],
+              "query": [
+                {
+                  "key": "customerId",
+                  "value": "6b1d94dfd726ac5aeff96f80"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET ACCOUNTS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT ACCOUNT",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"customerId\":\"6b1d94dfd726ac5aeff96f80\",\r\n    \"type\":\"CHECKING\",\r\n    \"holders\":[\"Maria Lucia\",\"Luis Carbajal\"],\r\n    \"authorizedSigners\":[\"Mimi Molina\"]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts/6b1d997f61bf6a8e695d50cd",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                "6b1d997f61bf6a8e695d50cd"
+              ]
+            },
+            "description": "SOLO CAMBIA\n\nholders\n\nauthorizedSigners\n\nallowedDayOfMonth (solo en plazo fijo)"
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE ACCOUNT",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts/6b1d998a61bf6a8e695d50cf",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                "6b1d998a61bf6a8e695d50cf"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DEPOSITS",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\":100}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts/6b1d955f61bf6a8e695d50cb/deposits",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                "6b1d955f61bf6a8e695d50cb",
+                "deposits"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "WITHDRAWALS",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"amount\":30}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{accountUrl}}/api/v1/accounts/6b1d955f61bf6a8e695d50cb/withdrawals",
+              "host": [
+                "{{accountUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "accounts",
+                "6b1d955f61bf6a8e695d50cb",
+                "withdrawals"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "CREDIT SERVICE",
+      "item": [
+        {
+          "name": "CREATE CREDIT (PERSONAL)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"customerId\": \"6b1d81c2ef9adda1119eab13\", \r\n    \"type\": \"PERSONAL_LOAN\", \r\n    \"amount\": 5000 \r\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CREATE CREDIT (BUSINESS)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"customerId\": \"6b1d94dfd726ac5aeff96f80\", \r\n    \"type\": \"BUSINESS_LOAN\", \r\n    \"amount\": 20000 \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CREATE TC (LIMIT)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"customerId\": \"6b1d94dfd726ac5aeff96f80\", \r\n    \"type\": \"CREDIT_CARD\", \r\n    \"creditLimit\": 5000 \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CREATE CREDIT PERSONAL (DUE DATE)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"customerId\": \"6b1d81c2ef9adda1119eab13\", \r\n    \"type\": \"PERSONAL_LOAN\", \r\n    \"amount\": 5000, \r\n    \"dueDate\": \"2027-01-15\" \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET CREDITS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET LIST CREDIT BY CUSTOMER ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits?customerId=6b1d81c2ef9adda1119eab13",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits"
+              ],
+              "query": [
+                {
+                  "key": "customerId",
+                  "value": "6b1d81c2ef9adda1119eab13"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET CREDIT BY ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits/6b1ef69e4e6ce96d122cefc6",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits",
+                "6b1ef69e4e6ce96d122cefc6"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UPADTE CREDIT BY ID",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"customerId\": \"6b1d81c2ef9adda1119eab13\", \r\n    \"type\": \"PERSONAL_LOAN\", \r\n    \"creditLimit\": 7000 \r\n    }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits/6b1ef69e4e6ce96d122cefc6",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits",
+                "6b1ef69e4e6ce96d122cefc6"
+              ]
+            },
+            "description": "Solo cambia\n\ndueDate\n\nCreditLimit (solo en tarjetas y no menor a la deuda)"
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE BY ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits/6b1ef9034e6ce96d122cefc9",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits",
+                "6b1ef9034e6ce96d122cefc9"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PAYMENT CREDIT",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"amount\": 1000\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits/6b1ef9164e6ce96d122cefca/payments",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits",
+                "6b1ef9164e6ce96d122cefca",
+                "payments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "CHARGES",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \r\n    \"amount\": 2000 \r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits/6b1efc9e4e6ce96d122cefcb/charges",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits",
+                "6b1efc9e4e6ce96d122cefcb",
+                "charges"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "BALANCE",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{creditUrl}}/api/v1/credits/6b1efc9e4e6ce96d122cefcb/balance",
+              "host": [
+                "{{creditUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "credits",
+                "6b1efc9e4e6ce96d122cefcb",
+                "balance"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TRANSACTION SERVICE",
+      "item": [
+        {
+          "name": "CREATE TRANSACTION",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"productId\": \"6b1d997f61bf6a8e695d50cd\",\r\n  \"productType\": \"ACCOUNT\",\r\n  \"customerId\": \"6b1d94dfd726ac5aeff96f80\",\r\n  \"type\": \"WITHDRAWAL\",\r\n  \"amount\": 30,\r\n  \"description\": \"Depósito en ventanilla\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{transactionUrl}}/api/v1/transactions",
+              "host": [
+                "{{transactionUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET TRANSACTION BY ACCOUNT ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionUrl}}/api/v1/transactions?productId=6b1d955f61bf6a8e695d50cb",
+              "host": [
+                "{{transactionUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions"
+              ],
+              "query": [
+                {
+                  "key": "productId",
+                  "value": "6b1d955f61bf6a8e695d50cb"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET TRANSACTION BY CUSTOMER ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionUrl}}/api/v1/transactions?customerId=6b1d94dfd726ac5aeff96f80",
+              "host": [
+                "{{transactionUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions"
+              ],
+              "query": [
+                {
+                  "key": "customerId",
+                  "value": "6b1d94dfd726ac5aeff96f80"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET TRANSACTION",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionUrl}}/api/v1/transactions",
+              "host": [
+                "{{transactionUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET TRANSACTION BY ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{transactionUrl}}/api/v1/transactions/6b1f1de825e88d0af17fb00e",
+              "host": [
+                "{{transactionUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions",
+                "6b1f1de825e88d0af17fb00e"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "UPDATE TRANSACTION",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"productId\": \"6b1d997f61bf6a8e695d50cd\",\r\n  \"productType\": \"ACCOUNT\",\r\n  \"customerId\": \"6b1d94dfd726ac5aeff96f80\",\r\n  \"type\": \"DEPOSIT\",\r\n  \"amount\": 100,\r\n  \"description\": \"Depósito en caja\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{transactionUrl}}/api/v1/transactions/6b1f1de825e88d0af17fb00e",
+              "host": [
+                "{{transactionUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions",
+                "6b1f1de825e88d0af17fb00e"
+              ]
+            },
+            "description": "SOLO CAMBIA  \n  \ndescripcion"
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE TRANSACTION",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{transactionUrl}}/api/v1/transactions/6b1f1de825e88d0af17fb00e",
+              "host": [
+                "{{transactionUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "transactions",
+                "6b1f1de825e88d0af17fb00e"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
